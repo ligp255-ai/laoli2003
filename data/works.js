@@ -644,6 +644,89 @@ window.WORKS = [
       image("savoye-animation", 2, "萨伏伊别墅场地鸟瞰", "场地：建筑与树林的关系", "render")
     ]
   },
+  {
+    slug: "dunhuang-promo",
+    title: "敦煌国际双语宣传片",
+    en: "Dunhuang Bilingual Film",
+    category: "AIGC",
+    year: "2026",
+    featured: true,
+    role: "分镜编导 / AIGC 影像 / 剪辑与双语字幕",
+    tools: "ComfyUI · AI 视频 · 剪辑 · 声画合成",
+    summary: "用 24 秒国际双语影像，串联窑火、驿使图壁画、高铁桥与鸣沙山月牙泉。",
+    description:
+      "面向国际传播语境创作的敦煌文旅概念短片：以拱形视觉转场串联古老窑火、魏晋驿使图壁画、穿越蓝调大漠的高铁斜拉桥与落日下的鸣沙山月牙泉，在 24 秒 24 帧的紧凑剪辑与中英双语字幕里，完成古今丝路的时空对话。",
+    images: [
+      video("dunhuang-promo", 1, "敦煌国际双语宣传片封面：鸣沙山月牙泉", "正片：24 秒 1080p 国际双语概念影像 · 月牙泉落版", "assets/media/dunhuang-promo.mp4", "00:24"),
+      image("dunhuang-promo", 2, "敦煌宣传片剧照：驿使图壁画", "镜头一：以拱形构图衔接敦煌壁画驿使策马", "render"),
+      image("dunhuang-promo", 3, "敦煌宣传片剧照：高铁跨越丝路夜色", "镜头二：蓝调时刻的高铁拱桥与英文动效字幕", "render"),
+      image("dunhuang-promo", 4, "敦煌宣传片剧照：古窑烈火", "镜头三：开篇砖窑火焰与敦煌土墙肌理", "render")
+    ]
+  },
+  {
+    slug: "tibet-promo",
+    title: "西藏人文风光宣传片",
+    en: "Tibet Cultural & Landscape Film",
+    category: "AIGC",
+    year: "2026",
+    role: "视觉策划 / 影像制作 / 调色与节奏剪辑",
+    tools: "AI 影像工作流 · 调色 · 剪辑 · 声音设计",
+    summary: "两分十七秒的高原视觉长卷，记录雪山、经幡、信仰与行者的呼吸。",
+    description:
+      "一部以高原地理与人文温度为主线的城市文旅概念宣传片。全片以 4K 规格统筹镜头语言，从雪域山口、圣湖镜面切入寺院与日常笑脸，通过冷暖对比与情绪递进的配乐编排，把远方的宏阔感翻译成可以沉浸其中的时间体验。",
+    images: [
+      video("tibet-promo", 1, "西藏人文风光宣传片封面", "正片：02:17 高原地理与人文概念短片", "assets/media/tibet-promo.mp4", "02:17"),
+      image("tibet-promo", 2, "西藏宣传片剧照一", "高原景别：光影与远山层次", "render"),
+      image("tibet-promo", 3, "西藏宣传片剧照二", "人文切面：色彩、器物与氛围", "render"),
+      image("tibet-promo", 4, "西藏宣传片剧照三", "尾声镜头：辽阔景深与情绪收尾", "render")
+    ]
+  },
+  {
+    slug: "han-character-sheets",
+    title: "西汉东海郡人物三视图",
+    en: "Han Dynasty Character Sheets",
+    category: "AIGC",
+    year: "2026",
+    featured: true,
+    role: "角色美术设定 / 服化考据 / 多视图一致性控制",
+    tools: "ComfyUI · 角色一致性工作流 · Photoshop",
+    summary: "十一组影视级历史人物设定稿：半身肖像、全视图与服化细节一页落定。",
+    description:
+      "围绕西汉东海郡历史短剧世界观开发的 11 位核心人物角色设定集，涵盖周娥、于公、窦天章、桃杌、蔡婆、张驴儿、张老汉、赛卢医、里正、衙役头目与灾民代表。每张设定图严格遵循左侧人物肖像加档案、右侧正/侧/背全身三视图、底部布料/冠帽/器物局部特写的工业化标准版面，确保下游 AI 短剧跨镜头人物高度一致。",
+    preview: [1, 2, 3, 4],
+    images: [
+      image("han-character-sheets", 1, "周娥：西汉东海郡女子角色设定稿", "周娥（20岁 · 东海）：素麻曲裾、木簪与手部细节", "board"),
+      image("han-character-sheets", 2, "于公：汉代司法书吏角色设定稿", "于公（34岁 · 司法书吏）：墨蓝深衣、竹简与腰牌", "board"),
+      image("han-character-sheets", 3, "窦天章：古代巡按官角色设定图", "窦天章（45岁 · 巡按官员）：暗纹玄衣、官帽与卷宗", "board"),
+      image("han-character-sheets", 4, "桃杌：西汉东海郡太守角色设定稿", "桃杌（48岁 · 东海郡太守）：绛紫织锦官袍与玉带钩", "board"),
+      image("han-character-sheets", 5, "蔡婆：传统角色设定图", "蔡婆：民间老妇服饰形制与神态设定", "board"),
+      image("han-character-sheets", 6, "张驴儿：角色设定图", "张驴儿：市井反派体态、衣料做旧与配饰", "board"),
+      image("han-character-sheets", 7, "张老汉：角色设定图", "张老汉：粗布麻衣与风霜肌理三视图", "board"),
+      image("han-character-sheets", 8, "赛卢医：角色设定图", "赛卢医：民间郎中服饰、药囊与神情特征", "board"),
+      image("han-character-sheets", 9, "里正：角色设定图", "里正：基层乡官衣冠与全视图参考", "board"),
+      image("han-character-sheets", 10, "衙役头目：角色设定图", "衙役头目：差役号服、腰带与武器配饰", "board"),
+      image("han-character-sheets", 11, "灾民代表：角色设定图", "灾民代表：群体质感锚点与做旧衣着设定", "board")
+    ]
+  },
+  {
+    slug: "ethnic-character-sheets",
+    title: "苗族银饰传统服饰三视图",
+    en: "Miao Silver Costume Turnarounds",
+    category: "AIGC",
+    year: "2026",
+    role: "民族服饰视觉转译 / 角色三视图 / 纹样细节控制",
+    tools: "ComfyUI · 角色一致性工作流 · Photoshop",
+    summary: "把苗族银冠、项圈、刺绣百褶裙拆解为可复用的高精度全身三视图。",
+    description:
+      "聚焦非遗民族服饰的数字化视觉呈现，通过多视图一致性生成流程完成四套苗族银饰与民族传统服饰人物设定图。重点锁定头冠银花、多层银项圈、靛蓝刺绣纹样与百褶裙摆在正面、侧面与背面之间的空间连续性，既可作为影视动画角色资产，也可延展至展陈与文创视觉。",
+    preview: [1, 2, 3, 4],
+    images: [
+      image("ethnic-character-sheets", 1, "苗族银饰盛装三视图", "盛装银冠：头饰、项圈与靛蓝百褶裙全视图", "board"),
+      image("ethnic-character-sheets", 2, "苗族银饰传统服饰角色设定图", "常服银饰：发簪、刺绣襟边与三视图", "board"),
+      image("ethnic-character-sheets", 3, "苗族银饰服饰全视图参考", "细节延展：颈饰层次、腰带与后背纹样", "board"),
+      image("ethnic-character-sheets", 4, "传统民族服饰双造型设定图", "双造型对照：发饰与头巾两种佩戴方案", "board")
+    ]
+  },
 
   /* ---------- 手绘 ---------- */
   {
@@ -813,6 +896,8 @@ window.WORKS = [
 
 /* 手稿横向画廊：同样从作品里挑图 */
 window.GALLERY_PICKS = [
+  { slug: "han-character-sheets", n: 1 },
+  { slug: "ethnic-character-sheets", n: 1 },
   { slug: "hand-drawing", n: 1 },
   { slug: "hand-drawing", n: 2 },
   { slug: "hand-drawing", n: 4 },

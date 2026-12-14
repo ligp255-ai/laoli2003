@@ -16,9 +16,10 @@ python -m http.server 4173
 
 ## 页面结构
 
-- 首屏：左侧个人介绍 + 巨型字标，右侧灰调雕塑、橙色轨道与星芒
+- 首屏：左侧个人介绍 + 巨型字标，右侧灰调雕塑、橙色轨道与星芒；雕塑后方叠加暖色 shader 光场，移入雕像时会生成不规则裂纹与少量石片飞散
 - 顶栏：滚动进度条，滚动时自动高亮当前栏目
 - 精选作品：5 个重点项目，横向五列排布，点击进入详情
+- 作品悬停：图片叠加轻量印刷网点 shader，保留原图颜色，只增加纸张印刷质感
 - 设计领域：全宽细线分栏（景观 / 室内 / 视觉 / 包装 / 文创 / AIGC / 手绘 / 模型），点选任一领域可筛选下方全部作品
 - 代表项目：兰州九洲疗愈公园，含图片与项目信息
 - 全部作品：38 个项目的索引，可按方向筛选，筛选时网格平滑归位
@@ -41,6 +42,9 @@ python -m http.server 4173
 | 简历 PDF | 替换 `assets/li-guiping-resume.pdf` |
 | 页面配色、字号、间距 | `assets/css/style.css` 顶部的 `:root` 变量 |
 | 深色模式配色 | `assets/css/style.css` 的 `html[data-theme="dark"]` 变量 |
+| 首屏 shader 的颜色、速度和强度 | `assets/js/app.js` 的 `initHeroShader()` |
+| 雕像碎裂的位移和冲击强度 | `assets/js/app.js` 的 `initDavidShatter()` |
+| 作品悬停网点强度 | `assets/css/style.css` 的 `.paper-dither-layer` 透明度 |
 | 字体文件 | `assets/fonts/`，改完运行 `python scripts/build_font.py` |
 
 `data/profile.js` 修改后刷新页面即可生效，不需要重新构建。
@@ -65,6 +69,7 @@ assets/css/style.css        视觉样式与响应式规则
 assets/css/fonts.css        内嵌字体（自动生成，不要手改）
 assets/js/app.js            渲染、筛选、项目详情、动效
 assets/js/vendor/           GSAP 与 ScrollTrigger（本地文件）
+assets/js/vendor/paper-shaders.js  Paper Shaders 的本地精简版（首屏光场与作品网点）
 assets/fonts/               字体源文件（子集 woff2 与可变字体）
 assets/img/works/           38 个项目的网页图片
 assets/img/hero-statue.png  首屏雕塑图（透明底）
@@ -91,9 +96,12 @@ python scripts/build_font.py
 ## 说明
 
 - 页面不依赖任何外部 CDN，断网也能完整打开。
+- Shader 使用本地 WebGL2，不会请求外部资源；浏览器不支持 WebGL2 时自动退回普通图片和 CSS hover。
+- 直接双击 `index.html` 时，首屏 shader 仍可用；作品图悬停网点只在本地服务器或 GitHub Pages 下启用，因为 `file://` 不允许把本地图片上传为 WebGL 纹理。
 - 浅色为默认外观，深色模式会记住在浏览器里选择过的主题。
 - 图片已压缩为网页尺寸，原始大图仍保留在根目录的素材文件夹里。
 - `scripts/build_images.py` 会清空并重建 `assets/img/works/`，只用于从原始素材重建现有作品，新增作品请用 `prepare_work.py`。
+- 首屏光场与作品网点基于 Paper Shaders（Apache-2.0）精简改造，许可与来源说明见 `assets/js/vendor/paper-shaders-LICENSE.txt` 和 `assets/js/vendor/paper-shaders-NOTICE.txt`。
 
 ## 部署到 GitHub Pages
 

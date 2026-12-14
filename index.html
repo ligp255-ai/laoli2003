@@ -4,17 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>李贵平 · 设计作品集 2026</title>
-  <meta name="description" content="李贵平，环境设计 2026 届。景观、室内、视觉、包装、文创、AIGC、手绘与模型作品集，共 38 个项目。">
-  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="李贵平，环境设计 2026 届。景观、室内、视觉、包装、文创、AIGC 角色设定与影像宣传片、手绘与模型作品集，共 42 个项目。">
+  <meta name="color-scheme" content="light dark">
   <script>
     try {
-      var savedTheme = localStorage.getItem("lgp-theme");
-      if (savedTheme === "dark" || savedTheme === "light") document.documentElement.dataset.theme = savedTheme;
+      var savedScheme = localStorage.getItem("lgp-color-scheme");
+      var metaScheme = document.querySelector('meta[name="color-scheme"]');
+      if (metaScheme) {
+        metaScheme.content = (savedScheme === "dark" || savedScheme === "light") ? savedScheme : "light dark";
+      }
+      var isDark = savedScheme === "dark" || (!savedScheme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
     } catch (error) {}
   </script>
+  <meta name="theme-color" content="#f5f3ee">
   <meta property="og:type" content="website">
   <meta property="og:title" content="李贵平 · 设计作品集 2026">
-  <meta property="og:description" content="环境设计 2026 届。景观、室内、视觉、包装、文创、AIGC、手绘与模型，共 38 个项目。">
+  <meta property="og:description" content="环境设计 2026 届。景观、室内、视觉、包装、文创、AIGC、影像、手绘与模型，共 42 个项目。">
   <meta property="og:image" content="assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -22,25 +28,35 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/vendor/gsap.min.js" defer></script>
   <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/vendor/paper-shaders.js" defer></script>
   <script src="data/profile.js" defer></script>
   <script src="data/works.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#top">跳到个人介绍</a>
+  <div class="ambient-grain" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <a class="skip" href="#main">跳到主要内容</a>
 
   <header class="topbar" id="topbar" aria-label="主导航">
     <a class="topbar-name" href="#top">
+      <span class="topbar-mark" aria-hidden="true"></span>
       <span data-profile="name">李贵平</span>
-      <span class="topbar-sub">作品集 2026</span>
+      <span class="topbar-sub">VOL. 2026</span>
     </a>
     <nav class="topbar-nav" aria-label="页面导航">
-      <a href="#works">作品</a>
+      <a href="#works">精选</a>
+      <a href="#reel">影像</a>
       <a href="#fields">领域</a>
+      <a href="#index">全部</a>
       <a href="#about">关于</a>
       <a href="#contact">联系</a>
-      <a class="topbar-cv" data-profile-href="resume" href="assets/li-guiping-resume.pdf" download>简历</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色模式" aria-pressed="false" title="切换深色模式">
+      <a class="topbar-cv" data-profile-href="resume" href="assets/li-guiping-resume.pdf" download>简历 PDF</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
         <svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.5 8.5 0 1 0 10.7 10.7Z"/>
         </svg>
@@ -55,49 +71,72 @@
 
   <main id="main">
     <section class="opening" id="top" aria-labelledby="intro-title">
+      <div class="opening-grid-lines" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
       <div class="opening-art" aria-hidden="true">
-        <img src="assets/img/hero-statue.png" alt="" width="1536" height="864" fetchpriority="high" decoding="async">
+        <div class="opening-shader"></div>
+        <div class="opening-statue" data-cursor="点击碎裂">
+          <img src="assets/img/hero-statue.png" alt="" width="1536" height="864" fetchpriority="high" decoding="async">
+          <canvas class="opening-shards"></canvas>
+        </div>
         <span class="opening-orbit"></span>
         <svg class="opening-star star-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 7.4 4.6 11.1 12 12-7.4.9-11.1 4.6-12 12-.9-7.4-4.6-11.1-12-12C7.4 11.1 11.1 7.4 12 0Z"/></svg>
         <svg class="opening-star star-2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 7.4 4.6 11.1 12 12-7.4.9-11.1 4.6-12 12-.9-7.4-4.6-11.1-12-12C7.4 11.1 11.1 7.4 12 0Z"/></svg>
         <svg class="opening-star star-3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 7.4 4.6 11.1 12 12-7.4.9-11.1 4.6-12 12-.9-7.4-4.6-11.1-12-12C7.4 11.1 11.1 7.4 12 0Z"/></svg>
+        <p class="statue-hint" id="statue-hint">✦ 划过或点击雕塑 · 触发石质碎裂</p>
       </div>
 
       <div class="shell opening-inner">
         <div class="opening-copy">
+          <div class="opening-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-profile="role">环境设计 · 2026 届</span>
+            <span class="eyebrow-sep" aria-hidden="true">/</span>
+            <span data-profile="availability">可随时到岗</span>
+          </div>
+
           <h1 class="opening-display" id="intro-title">
-            <span class="sr-only">李贵平 · </span>LI<br>GUIPING
+            <span class="sr-only">李贵平 · </span>
+            <span class="display-line"><span>LI</span><span class="display-slash" aria-hidden="true">/</span></span>
+            <span class="display-line"><span>GUIPING</span></span>
           </h1>
-          <p class="opening-sub">空间 · 视觉 · 图像</p>
+
+          <p class="opening-sub">空间 · 视觉 · 影像 · AIGC</p>
           <span class="opening-rule" aria-hidden="true"></span>
           <p class="opening-statement">把空间，<br>做成愿意停留的地方。</p>
-          <p class="opening-name"><span data-profile="name">李贵平</span> · <span data-profile="role">环境设计 · 2026 届</span></p>
           <p class="opening-intro" data-profile="intro">做空间、品牌与图像，也做让人愿意停下来看的画面。</p>
-          <p class="opening-facts">
-            <span data-profile="school">兰州工商学院</span>
-            <span aria-hidden="true">/</span>
-            <span data-profile="major">环境设计 · 本科</span>
-            <span aria-hidden="true">/</span>
-            <span data-profile="location">甘肃 · 天水</span>
-            <span aria-hidden="true">/</span>
-            <span data-profile="availability">可随时到岗</span>
-          </p>
-          <p class="opening-scope" id="intro-scope">38 个项目 · 204 张作品图 · 2 段影像 · 8 个类别</p>
+
+          <dl class="opening-metrics" id="opening-metrics" aria-label="作品集数据概览">
+            <div><dt>项目总数</dt><dd id="metric-works">42</dd></div>
+            <div><dt>作品图版</dt><dd id="metric-plates">220+</dd></div>
+            <div><dt>影像短片</dt><dd id="metric-videos">04</dd></div>
+            <div><dt>设计领域</dt><dd id="metric-cats">08</dd></div>
+          </dl>
+
           <div class="opening-actions">
-            <a class="opening-link" href="#works">查看作品 <span aria-hidden="true">→</span></a>
-            <a class="opening-link opening-link-2" data-profile-href="resume" href="assets/li-guiping-resume.pdf" download>简历 PDF</a>
+            <a class="btn-primary magnetic" href="#works" data-cursor="探索">
+              <span>浏览精选作品</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn-ghost magnetic" href="#reel" data-cursor="放映">
+              <span>影像放映厅</span>
+            </a>
+            <a class="opening-link-cv" data-profile-href="resume" href="assets/li-guiping-resume.pdf" download>简历 PDF ↓</a>
           </div>
         </div>
 
         <div class="opening-meta" aria-hidden="true">
-          <span class="opening-meta-brand">LIGUIPING</span>
-          <span class="opening-meta-year">2026</span>
+          <span class="opening-meta-coord">34°34′N · 105°43′E</span>
+          <span class="opening-meta-brand">LIGUIPING STUDIO</span>
+          <span class="opening-meta-year">ARCHIVE 2023—2026</span>
         </div>
       </div>
 
       <a class="opening-scroll" href="#works">
         <span class="opening-scroll-line" aria-hidden="true"></span>
-        SCROLL DOWN
+        <span>SCROLL TO EXPLORE</span>
       </a>
 
       <noscript>
@@ -109,23 +148,86 @@
       <div class="shell">
         <div class="section-head">
           <div>
+            <p class="section-kicker">01 / CURATED ARCHIVE</p>
             <h2 class="display" id="works-title">精选作品</h2>
-            <p class="head-en">Selected works</p>
+            <p class="head-en">Selected works · 空间、品牌与 AIGC 视觉核心案例</p>
           </div>
-          <a class="head-link" href="#index">全部 38 个项目 <span aria-hidden="true">→</span></a>
+          <a class="head-link" href="#index" id="works-all-link">全部 42 个项目 <span aria-hidden="true">→</span></a>
         </div>
         <div class="selected-grid" id="selected-grid"></div>
       </div>
     </section>
 
+    <section class="reel" id="reel" aria-labelledby="reel-title">
+      <div class="shell">
+        <div class="section-head reel-head">
+          <div>
+            <p class="section-kicker">02 / MOTION &amp; FILM</p>
+            <h2 class="display" id="reel-title">影像放映厅</h2>
+            <p class="head-en">Showreel · 敦煌双语宣传片、西藏人文、非遗皮影与现代建筑拆解</p>
+          </div>
+          <p class="section-note reel-note" id="reel-count">04 部短片 · 支持页内直接播放</p>
+        </div>
+
+        <div class="reel-theater">
+          <div class="reel-stage" id="reel-stage" data-cursor="播放">
+            <video id="reel-video" playsinline preload="metadata"></video>
+            <div class="reel-stage-overlay" id="reel-overlay">
+              <button class="reel-play-btn magnetic" id="reel-play-btn" type="button" aria-label="播放当前影片">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
+                <span>播放正片</span>
+              </button>
+              <div class="reel-stage-caption">
+                <span class="reel-stage-badge" id="reel-stage-badge">00:24</span>
+                <h3 class="reel-stage-title" id="reel-stage-title">敦煌国际双语宣传片</h3>
+                <p class="reel-stage-summary" id="reel-stage-summary"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reel-sidebar">
+            <div class="reel-playlist" id="reel-playlist" role="tablist" aria-label="选择展映影片"></div>
+            <div class="reel-footer-bar">
+              <a class="reel-detail-link" id="reel-detail-link" href="#/work/dunhuang-promo">
+                <span>进入完整项目档案</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-band" aria-label="专业能力关键词滚动展示">
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="marquee-track">
+          <span>LANDSCAPE ARCHITECTURE</span><i aria-hidden="true">✦</i>
+          <span>INTERIOR SPACE</span><i aria-hidden="true">✦</i>
+          <span>BRAND &amp; PACKAGING</span><i aria-hidden="true">✦</i>
+          <span>AIGC FILM &amp; CHARACTERS</span><i aria-hidden="true">✦</i>
+          <span>EXHIBITION CURATION</span><i aria-hidden="true">✦</i>
+          <span>HAND DRAFTING &amp; MODELS</span><i aria-hidden="true">✦</i>
+          <span aria-hidden="true">LANDSCAPE ARCHITECTURE</span><i aria-hidden="true">✦</i>
+          <span aria-hidden="true">INTERIOR SPACE</span><i aria-hidden="true">✦</i>
+          <span aria-hidden="true">BRAND &amp; PACKAGING</span><i aria-hidden="true">✦</i>
+          <span aria-hidden="true">AIGC FILM &amp; CHARACTERS</span><i aria-hidden="true">✦</i>
+          <span aria-hidden="true">EXHIBITION CURATION</span><i aria-hidden="true">✦</i>
+          <span aria-hidden="true">HAND DRAFTING &amp; MODELS</span><i aria-hidden="true">✦</i>
+        </div>
+      </div>
+      <button class="marquee-toggle" id="marquee-toggle" type="button">暂停滚动</button>
+    </div>
+
     <section class="fields" id="fields" aria-labelledby="fields-title">
       <div class="shell fields-bar">
         <div class="fields-intro">
+          <p class="section-kicker">03 / DISCIPLINES</p>
           <h2 class="fields-title" id="fields-title">设计领域</h2>
-          <p class="head-en">Design fields</p>
+          <p class="head-en">点击任一领域直达对应作品</p>
         </div>
         <div class="fields-grid" id="fields-grid" role="group" aria-label="按设计领域筛选全部作品">
           <button class="field" type="button" data-cat="景观" aria-pressed="false">
+            <span class="field-num" data-field-count="景观">07</span>
             <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M2.5 18.5h19"/>
               <path d="M4.5 18.5l4.8-7.2 3.1 4.2 3.2-5.4 4 8.4"/>
@@ -135,6 +237,7 @@
             <span class="field-en">Landscape</span>
           </button>
           <button class="field" type="button" data-cat="室内" aria-pressed="false">
+            <span class="field-num" data-field-count="室内">05</span>
             <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M7 11V8.2A2.2 2.2 0 0 1 9.2 6h5.6A2.2 2.2 0 0 1 17 8.2V11"/>
               <path d="M4.8 11h14.4v5.2H4.8z"/>
@@ -144,6 +247,7 @@
             <span class="field-en">Interior</span>
           </button>
           <button class="field" type="button" data-cat="视觉" aria-pressed="false">
+            <span class="field-num" data-field-count="视觉">07</span>
             <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3.5 4.5h12v15h-12z"/>
               <path d="M8.2 19.5h12.3V7.8"/>
@@ -153,6 +257,7 @@
             <span class="field-en">Visual</span>
           </button>
           <button class="field" type="button" data-cat="包装" aria-pressed="false">
+            <span class="field-num" data-field-count="包装">04</span>
             <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4.5 6.5h15v13h-15z"/>
               <path d="M4.5 10.5h15M9.5 6.5v13"/>
@@ -162,6 +267,7 @@
             <span class="field-en">Packaging</span>
           </button>
           <button class="field" type="button" data-cat="文创" aria-pressed="false">
+            <span class="field-num" data-field-count="文创">02</span>
             <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 8.5h16V20H4z"/>
               <path d="M3.4 4.2h17.2l-1.6 4.3H5z"/>
@@ -171,6 +277,7 @@
             <span class="field-en">Cultural</span>
           </button>
           <button class="field" type="button" data-cat="AIGC" aria-pressed="false">
+            <span class="field-num" data-field-count="AIGC">10</span>
             <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 3.2l2.1 6.7 6.7 2.1-6.7 2.1-2.1 6.7-2.1-6.7L3.2 12l6.7-2.1z"/>
             </svg>
@@ -178,6 +285,7 @@
             <span class="field-en">Generative</span>
           </button>
           <button class="field" type="button" data-cat="手绘" aria-pressed="false">
+            <span class="field-num" data-field-count="手绘">03</span>
             <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4.2 19.8l4.1-1 10.4-10.4-3.1-3.1L5.2 15.7z"/>
               <path d="M14.6 5.3l3.1 3.1"/>
@@ -186,6 +294,7 @@
             <span class="field-en">Drawing</span>
           </button>
           <button class="field" type="button" data-cat="模型" aria-pressed="false">
+            <span class="field-num" data-field-count="模型">04</span>
             <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 3.2l8 4.4v9.2L12 21l-8-4.2V7.6z"/>
               <path d="M12 12l8-4.4M12 12v9M12 12L4 7.6"/>
@@ -201,8 +310,9 @@
       <div class="shell">
         <div class="section-head">
           <div>
+            <p class="section-kicker">04 / FLAGSHIP CASE STUDY</p>
             <h2 class="display" id="feature-title">代表项目</h2>
-            <p class="head-en">Featured project</p>
+            <p class="head-en">Featured project · 完整场地研究到节点表达</p>
           </div>
         </div>
         <div class="feature-layout" id="feature-layout"></div>
@@ -213,29 +323,80 @@
       <div class="shell">
         <div class="section-head">
           <div>
+            <p class="section-kicker">05 / COMPLETE INDEX</p>
             <h2 class="display" id="index-title">全部作品</h2>
-            <p class="head-en">All works</p>
+            <p class="head-en">All works · 支持按类别、关键词检索与画廊 / 目录视图切换</p>
           </div>
-          <p class="section-note" id="index-count">38 个项目</p>
+          <p class="section-note" id="index-count">42 个项目</p>
         </div>
-        <div class="filters" id="filters" role="group" aria-label="按方向筛选作品"></div>
-        <div class="works-grid" id="works-grid"></div>
+
+        <div class="index-toolbar">
+          <div class="filters" id="filters" role="group" aria-label="按方向筛选作品"></div>
+          <div class="index-controls">
+            <label class="search-box">
+              <span class="sr-only">搜索作品标题、关键词或工具</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+              <input id="work-search" type="search" placeholder="搜索项目、工具或关键词…" autocomplete="off">
+            </label>
+            <div class="view-switch" role="group" aria-label="切换浏览视图">
+              <button class="view-btn" type="button" data-view="grid" aria-pressed="true" title="画廊视图">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="6.5" height="6.5"/><rect x="11.5" y="2" width="6.5" height="6.5"/><rect x="2" y="11.5" width="6.5" height="6.5"/><rect x="11.5" y="11.5" width="6.5" height="6.5"/></svg>
+                <span>画廊</span>
+              </button>
+              <button class="view-btn" type="button" data-view="list" aria-pressed="false" title="目录视图">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>
+                <span>目录</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="works-grid" id="works-grid" data-view="grid"></div>
+        <div class="works-empty" id="works-empty" hidden>
+          <p>没有匹配当前条件的项目。</p>
+          <button class="btn-reset" id="works-reset" type="button">重置筛选</button>
+        </div>
         <p class="sr-only" id="filter-status" aria-live="polite"></p>
       </div>
+      <div class="list-preview" id="list-preview" aria-hidden="true">
+        <img id="list-preview-img" alt="">
+      </div>
+    </section>
+
+    <section class="section craft" id="craft" aria-labelledby="craft-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">06 / PROCESS &amp; CRAFT</p>
+            <h2 class="display" id="craft-title">手稿与细节</h2>
+            <p class="head-en">Process gallery · 角色设定、手绘透视、节点大样与材质工艺</p>
+          </div>
+          <div class="craft-nav" role="group" aria-label="滚动细节画廊">
+            <button class="craft-btn" id="craft-prev" type="button" aria-label="向左滚动">←</button>
+            <button class="craft-btn" id="craft-next" type="button" aria-label="向右滚动">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="craft-strip" id="craft-strip" tabindex="0" aria-label="手稿与细节横向画廊"></div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="shell">
         <div class="about-grid">
           <div class="about-main">
+            <p class="section-kicker">07 / PROFILE</p>
             <h2 class="display about-title" id="about-title">关于我</h2>
             <p class="about-statement">做空间，也做让人愿意停下来看的画面。</p>
+            <p class="about-focus" data-profile="focus">室内设计 / 景观设计 / 展陈视觉 / AIGC 影像</p>
           </div>
           <div class="about-body">
-            <p class="about-bio">环境设计专业，2026 届。熟悉从场地分析、方案推演到施工图与效果图表达的完整流程；也持续做品牌、包装与 AIGC 视觉实验。比起单一风格，更在意一套方案能不能自圆其说。</p>
+            <p class="about-bio">环境设计专业，2026 届。熟悉从场地分析、方案推演到施工图与效果图表达的完整流程；也持续做品牌、包装、AIGC 角色三视图与概念宣传片实验。比起单一风格，更在意一套方案能不能自圆其说。</p>
             <dl class="skills" id="skills"></dl>
             <dl class="about-meta" id="about-meta"></dl>
-            <a class="btn" data-profile-href="resume" href="assets/li-guiping-resume.pdf" download>下载简历 PDF</a>
+            <div class="about-cta-row">
+              <a class="btn magnetic" data-profile-href="resume" href="assets/li-guiping-resume.pdf" download>下载完整简历 PDF ↓</a>
+              <a class="btn-outline" href="#contact">直接联系我</a>
+            </div>
           </div>
         </div>
       </div>
@@ -245,9 +406,13 @@
       <div class="shell">
         <div class="contact-grid">
           <div class="contact-main">
+            <p class="section-kicker">08 / GET IN TOUCH</p>
             <h2 class="display" id="contact-title">联系</h2>
-            <p class="contact-sentence">如果你在找能把空间、品牌与画面<span class="nb">做实的设计师</span>，欢迎来信。</p>
-            <a class="contact-mail" data-profile-href="email" data-profile-text="email" href="mailto:1945343340@qq.com">1945343340@qq.com</a>
+            <p class="contact-sentence">如果你在找能把空间、品牌与影像<span class="nb">做实的设计师</span>，欢迎来信。</p>
+            <div class="contact-mail-wrap">
+              <a class="contact-mail" data-profile-href="email" data-profile-text="email" href="mailto:1945343340@qq.com">1945343340@qq.com</a>
+              <button class="copy-btn" id="copy-email" type="button" aria-label="复制邮箱地址">复制邮箱</button>
+            </div>
             <div class="contact-rows">
               <a data-profile-href="phone" href="tel:19393185828">电话 <span data-profile-text="phone">19393185828</span></a>
               <p data-profile="location">甘肃 · 天水</p>
@@ -269,49 +434,51 @@
           <p class="footer-wordmark">LIGUIPING</p>
           <p class="footer-brand-sub"><span data-profile="name">李贵平</span> · <span data-profile="role">环境设计 · 2026 届</span></p>
         </div>
-        <p class="footer-line">用设计，探索更多可能。<br>让作品替你说话。</p>
+        <p class="footer-line">用设计，探索更多可能。<br>让空间与影像替你说话。</p>
         <nav class="footer-nav" aria-label="页脚导航">
-          <a href="#works">作品</a>
+          <a href="#works">精选</a>
+          <a href="#reel">影像</a>
           <a href="#fields">领域</a>
+          <a href="#index">全部</a>
           <a href="#about">关于</a>
           <a href="#contact">联系</a>
           <a data-profile-href="email" href="mailto:1945343340@qq.com">邮件</a>
         </nav>
       </div>
       <div class="footer-row">
-        <span>© 2026 <span data-profile="name">李贵平</span></span>
-        <span>作品集 2026 · 甘肃 天水</span>
+        <span>© 2026 <span data-profile="name">李贵平</span> · 42 Projects Archive</span>
+        <span>甘肃 · 天水 / 兰州工商学院</span>
         <a href="#top">回到顶部 ↑</a>
       </div>
     </div>
   </footer>
 
-
-  <div class="project-view" id="project-view" role="dialog" aria-modal="true" aria-labelledby="pv-title" aria-keyshortcuts="ArrowLeft ArrowRight Escape" hidden>
+  <dialog class="project-view" id="project-view" aria-labelledby="pv-title" closedby="closerequest">
     <div class="pv-bar">
-      <span class="pv-label">作品 / 2026</span>
+      <span class="pv-label" id="pv-label">作品 / 2026</span>
       <div class="pv-tools">
         <div class="pv-pager" role="group" aria-label="切换项目">
           <button class="pv-step" id="pv-prev" type="button" aria-label="上一个项目">←</button>
           <button class="pv-step" id="pv-next" type="button" aria-label="下一个项目">→</button>
         </div>
-        <button class="pv-close" id="pv-close" type="button" aria-label="关闭项目">关闭</button>
+        <button class="pv-close" id="pv-close" type="button" aria-label="关闭项目">关闭 ✕</button>
       </div>
+      <span class="pv-progress" id="pv-progress" aria-hidden="true"></span>
     </div>
     <article class="pv-article" id="pv-article" tabindex="-1"></article>
+  </dialog>
 
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品大图" aria-keyshortcuts="ArrowLeft ArrowRight Escape" hidden>
-      <div class="lb-bar">
-        <span class="lb-count" id="lb-count" aria-live="polite"></span>
-        <button class="lb-close" id="lb-close" type="button" aria-label="关闭大图">关闭</button>
-      </div>
-      <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="上一张">←</button>
-      <figure class="lb-stage">
-        <img id="lb-img" alt="">
-        <figcaption id="lb-caption"></figcaption>
-      </figure>
-      <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="下一张">→</button>
+  <dialog class="lightbox" id="lightbox" aria-label="作品大图" closedby="any">
+    <div class="lb-bar">
+      <span class="lb-count" id="lb-count" aria-live="polite"></span>
+      <button class="lb-close" id="lb-close" type="button" aria-label="关闭大图">关闭 ✕</button>
     </div>
-  </div>
+    <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="上一张">←</button>
+    <figure class="lb-stage">
+      <img id="lb-img" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="下一张">→</button>
+  </dialog>
 </body>
 </html>

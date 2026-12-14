@@ -15,12 +15,12 @@ window.PROFILE = {
   major: "环境设计 · 本科",
   resume: "assets/li-guiping-resume.pdf",
   portrait: "assets/img/portrait.jpg",
-  focus: "室内设计 / 景观设计 / 展陈视觉",
+  focus: "室内设计 / 景观设计 / 展陈视觉 / AIGC 影像",
   skills: [
     { label: "空间", value: "AutoCAD · SketchUp · 3ds Max · Lumion · Enscape" },
-    { label: "视觉", value: "Photoshop · Illustrator · InDesign" },
-    { label: "手绘", value: "马克笔 · 空间透视 · 节点大样" },
-    { label: "AIGC", value: "ComfyUI · Vibe Coding · AI Agent" }
+    { label: "视觉", value: "Photoshop · Illustrator · InDesign · 包装结构" },
+    { label: "手绘", value: "马克笔 · 空间透视 · 节点大样 · 实体模型" },
+    { label: "AIGC", value: "ComfyUI · AI 影像与宣传片 · 角色三视图 · Vibe Coding" }
   ],
   timeline: [
     { label: "教育", value: "兰州工商学院 · 环境设计 · 本科" },
